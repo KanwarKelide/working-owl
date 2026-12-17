@@ -1,0 +1,20 @@
+{
+  "name": "working-owl",
+  "owner": {
+    "name": "Kanwar Kelide",
+    "url": "https://github.com/KanwarKelide"
+  },
+  "metadata": {
+    "description": "Working Owl: resume Claude Code work automatically after a usage limit resets.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "working-owl",
+      "source": "./",
+      "description": "Resume Claude Code work automatically after a usage limit resets.",
+      "version": "1.0.0",
+      "license": "MIT"
+    }
+  ]
+}
