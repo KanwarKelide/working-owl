@@ -1,3 +1,6 @@
 .DS_Store
 Thumbs.db
 .env
+
+# Local launch assets (not published)
+social-kit/
