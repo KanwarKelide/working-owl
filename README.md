@@ -1,16 +1,38 @@
-# Working Owl
+<h1 align="center">Working Owl</h1>
 
-Resume Claude Code work automatically after a usage limit resets.
+<p align="center">
+  <strong>Resume Claude Code work automatically after a usage limit resets.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/KanwarKelide/working-owl/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/KanwarKelide/working-owl/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/KanwarKelide/working-owl/releases"><img alt="Release" src="https://img.shields.io/github/v/release/KanwarKelide/working-owl?color=d77757"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/KanwarKelide/working-owl"></a>
+  <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d77757">
+</p>
+
+<p align="center">
+  <img src="docs/assets/working-owl.svg" alt="The Working Owl switch above the Claude Code prompt, off and on" width="760">
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#use">Use</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#limitations">Limitations</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
+
+---
 
 You hand Claude a long task and walk away. Halfway through, it hits the usage limit and the session
-sits idle until you come back and type "continue". Working Owl is a toggle above the prompt: switch
+sits idle until you come back and type "continue". Working Owl is a switch above the prompt: turn
 it on, and when a limit stops the session it picks the work back up once the limit resets.
 
-```
-Working Owl  ◖██ OFF ◗
-Working Owl  ◖ ON  ██◗   Working Owl is on. If a usage limit stops this session, it resumes when the limit resets.
-Working Owl  ◖ ON  ██◗   ↻ 14:07
-```
+- **One click.** A switch in the row above the prompt. No commands to remember.
+- **Acts on the real signal.** It fires only when a turn dies on a rate-limit error, never when Claude is waiting on you.
+- **Resumes on time.** It reads the reset time Claude Code reports and continues 2 minutes after it.
+- **Free while waiting.** No polling, no model calls, no tokens until a limit actually hits.
 
 ## Install
 
@@ -81,20 +103,27 @@ needs, and not redo finished steps.
   permissive settings, review what the session did while you were away.
 - **Glyphs.** The pill's rounded ends use `◖ ◗`. A few terminal fonts draw them misaligned.
 
-## Development
+## Contributing
+
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and the
+[Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately, as described in
+[SECURITY.md](SECURITY.md).
+
+Work on it locally:
 
 ```
+claude --plugin-dir .      # run it from your working copy; it hot-reloads on save
+claude plugin test .       # tests on a mocked clock and mocked rate-limit data
 claude plugin validate .
-claude plugin test .
-claude --plugin-dir .
 ```
 
-- `hooks/register.tsx`: the hooks module (toggle, rate-limit detection, scheduling).
-- `hooks/register.test.tsx`: tests on a mocked clock and mocked rate-limit data.
-- `types/index.d.ts`: the state contract.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+| File | What it holds |
+|---|---|
+| `hooks/register.tsx` | the hooks module: switch, rate-limit detection, scheduling |
+| `hooks/register.test.tsx` | tests |
+| `types/index.d.ts` | the state contract |
+| `.claude-plugin/` | plugin and marketplace manifests |
 
 ## License
 
-[MIT](LICENSE). Not affiliated with or endorsed by Anthropic.
+[MIT](LICENSE) © 2026 Kanwar Kelide. Not affiliated with or endorsed by Anthropic.
