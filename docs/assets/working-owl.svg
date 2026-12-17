@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="212" viewBox="0 0 960 212" role="img" aria-labelledby="title desc">
+  <title id="title">Working Owl toggle</title>
+  <desc id="desc">The Working Owl row above the Claude Code prompt, shown off (grey switch) and on (orange switch) with its confirmation message.</desc>
+  <style>
+    .label { font: 500 16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6e6e6; }
+    .pill  { font: 700 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .dim   { font: 400 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b8b8b; }
+    .hint  { font: 400 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #5f5f5f; }
+  </style>
+
+  <!-- terminal card -->
+  <rect x="0" y="0" width="960" height="212" rx="14" fill="#1a1a1a"/>
+  <rect x="0.5" y="0.5" width="959" height="211" rx="14" fill="none" stroke="#2e2e2e"/>
+  <circle cx="24" cy="22" r="6" fill="#3a3a3a"/>
+  <circle cx="44" cy="22" r="6" fill="#3a3a3a"/>
+  <circle cx="64" cy="22" r="6" fill="#3a3a3a"/>
+
+  <!-- off -->
+  <text class="hint" x="32" y="70">off</text>
+  <text class="label" x="32" y="96">Working Owl</text>
+  <rect x="160" y="78" width="104" height="26" rx="13" fill="#8a8a8a"/>
+  <rect x="166" y="82" width="30" height="18" rx="4" fill="#ffffff"/>
+  <text class="pill" x="230" y="96" text-anchor="middle" fill="#000000">OFF</text>
+
+  <!-- on -->
+  <text class="hint" x="32" y="136">on</text>
+  <text class="label" x="32" y="162">Working Owl</text>
+  <rect x="160" y="144" width="104" height="26" rx="13" fill="#d77757"/>
+  <text class="pill" x="194" y="162" text-anchor="middle" fill="#ffffff">ON</text>
+  <rect x="228" y="148" width="30" height="18" rx="4" fill="#ffffff"/>
+  <text class="dim" x="284" y="161">Working Owl is on. If a usage limit stops this session,</text>
+  <text class="dim" x="284" y="181">it resumes when the limit resets.</text>
+</svg>
