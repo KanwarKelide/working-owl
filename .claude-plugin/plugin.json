@@ -1,0 +1,14 @@
+{
+  "name": "working-owl",
+  "version": "1.0.0",
+  "description": "A toggle above the Claude Code prompt. When a usage limit stops your session mid-task, Working Owl resumes it once the limit resets.",
+  "author": {
+    "name": "Kanwar Kelide",
+    "url": "https://github.com/KanwarKelide"
+  },
+  "homepage": "https://github.com/KanwarKelide/working-owl",
+  "repository": "https://github.com/KanwarKelide/working-owl",
+  "license": "MIT",
+  "keywords": ["claude-code", "plugin", "usage-limit", "rate-limit", "resume", "automation"],
+  "types": "./types/index.d.ts"
+}

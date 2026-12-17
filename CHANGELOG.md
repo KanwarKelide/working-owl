@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to this project are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-18
+
+### Added
+- Toggle row above the prompt: a pill switch, off by default in every session, with a sliding slider.
+- Resume after a usage limit: on a rate-limit error, waits until the published reset (+2 minutes),
+  then sends one "continue" prompt; retries if the limit is still active.
+- 30-minute fallback when no reset time is available.
+- Typing while a resume is pending cancels it.
+- 10-second confirmation message on each switch change; `↻ HH:MM` shows the planned resume.
+- Tests on a mocked clock and mocked rate-limit data.
