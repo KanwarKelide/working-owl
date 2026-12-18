@@ -104,8 +104,8 @@ needs, and not redo finished steps.
 ## Limitations
 
 - **No switch in the mobile app or on claude.ai/code.** With Remote Control, plugins run on your computer
-  and the row is drawn there. Turn it on at your computer before you leave. `/working-owl` from a
-  phone has not been tested yet.
+  and the row is drawn there. Use `/working-owl on` from your phone instead. Your computer must stay
+  awake with the session open.
 - **Session-scoped.** The switch and any pending resume live in the session. Closing the terminal
   ends them. It does not survive a restart.
 - **Resumes only an interrupted turn.** If Claude was waiting on your answer when you left, there

@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 - `/working-owl on`, `/working-owl off` and `/working-owl` (status): the same switch as a command.
   Checking the status does not cancel a pending resume.
+  It also works from the Claude mobile app over Remote Control.
 
 ### Fixed
 - README: the switch does not show in the mobile app. It shows in the terminal, desktop app and VS Code.
