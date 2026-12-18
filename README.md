@@ -29,7 +29,7 @@ You hand Claude a long task and walk away. Halfway through, it hits the usage li
 sits idle until you come back and type "continue". Working Owl is a switch above the prompt: turn
 it on, and when a limit stops the session it picks the work back up once the limit resets.
 
-- **One click.** A switch in the row above the prompt. No commands to remember.
+- **One click.** A switch in the row above the prompt, or `/working-owl on`.
 - **Acts on the real signal.** It fires only when a turn dies on a rate-limit error, never when Claude is waiting on you.
 - **Resumes on time.** It reads the reset time Claude Code reports and continues 2 minutes after it.
 - **Free while waiting.** No polling, no model calls, no tokens until a limit actually hits.
@@ -66,6 +66,14 @@ session, so you decide which sessions may continue unattended.
 
 The `[-]` at the right of the row collapses it.
 
+The same switch as a command:
+
+| Command | What it does |
+|---|---|
+| `/working-owl on` | turns it on |
+| `/working-owl off` | turns it off and cancels a pending resume |
+| `/working-owl` | shows the state and the planned resume time |
+
 ## How it works
 
 Working Owl acts on one signal only: **a turn that ended on a rate-limit error**.
@@ -75,7 +83,7 @@ Working Owl acts on one signal only: **a turn that ended on a rate-limit error**
 | Claude finished, or asked you something | Nothing. No limit was hit. |
 | A usage limit stopped it mid-work | Waits until the reset, then sends one "continue" prompt |
 | The resumed turn hits the limit again | Waits for the next reset and tries again |
-| You type anything while it waits | Cancels the pending resume. You are back in control. |
+| You send a message while it waits | Cancels the pending resume. You are back in control. |
 
 - The reset time comes from Claude Code's own rate-limit data (the 5-hour and 7-day windows).
   Working Owl resumes 2 minutes after the latest full window resets.
@@ -91,10 +99,13 @@ needs, and not redo finished steps.
 
 - Claude Code with plugin hooks modules (function hooks). Built and tested on **2.1.351 and 2.1.352**.
   Older versions may not load it.
-- Works on every surface that draws the row above the prompt: terminal, desktop, VS Code, mobile.
+- The switch shows in the terminal, the desktop app and VS Code.
 
 ## Limitations
 
+- **No switch in the mobile app or on claude.ai/code.** With Remote Control, plugins run on your computer
+  and the row is drawn there. Turn it on at your computer before you leave. `/working-owl` from a
+  phone has not been tested yet.
 - **Session-scoped.** The switch and any pending resume live in the session. Closing the terminal
   ends them. It does not survive a restart.
 - **Resumes only an interrupted turn.** If Claude was waiting on your answer when you left, there

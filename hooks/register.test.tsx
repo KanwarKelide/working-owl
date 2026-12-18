@@ -155,3 +155,48 @@ test('turned on after the limit already hit: schedules at once', async ($, on) =
   expect(sent.length).toBe(1)
   await ui.unmount()
 })
+
+test('/working-owl: on, off, status and bad argument', async ($, on) => {
+  mock.clock(on, { now: T0 })
+  on('session.usage', () => usage(40, RESET))
+  const run = async (args: string) => (await $.command.run({ command: 'working-owl', args } as never)).text
+
+  expect(await run('')).toMatch(/is off/)
+  expect(await run('on')).toMatch(/is on/)
+  expect(await run('on')).toMatch(/is on/) // sets, never flips
+  expect(await run('')).toMatch(/is on/)
+  expect(await run('maybe')).toMatch(/Usage/)
+  expect(await run('')).toMatch(/is on/)
+  expect(await run(' OFF ')).toMatch(/is off/)
+})
+
+test('/working-owl: a status check keeps the pending resume; off cancels it', async ($, on) => {
+  const clock = mock.clock(on, { now: T0 })
+  const sent: string[] = []
+  on('classic.StopFailure', () => ({}))
+  on('session.usage', () => usage(100, RESET))
+  on('prompt.submit', (_, e) => {
+    if (!e.text.startsWith('/')) sent.push(e.text)
+    return { text: e.text }
+  })
+  const run = async (args: string) => (await $.command.run({ command: 'working-owl', args } as never)).text
+  // From the phone, the command also arrives as a prompt.
+  const ask = (text: string) => $.prompt.submit({ text, origin: { kind: 'bridge' } } as never)
+
+  expect(await run('on')).toMatch(/resume this session at \d\d:\d\d/)
+  await ask('/working-owl')
+  expect(await run('')).toMatch(/resume this session at/)
+  await clock.advance(2 * 60 * 60_000 + 2 * 60_000)
+  expect(sent.length).toBe(1)
+
+  // Limited again, then a lookalike command: that is the person taking over.
+  await $.classic.StopFailure({ error: 'rate_limit' })
+  await ask('/working-owl-notes')
+  await clock.advance(24 * 60 * 60_000)
+  expect(sent.length).toBe(1)
+
+  await $.classic.StopFailure({ error: 'rate_limit' })
+  expect(await run('off')).toMatch(/is off/)
+  await clock.advance(24 * 60 * 60_000)
+  expect(sent.length).toBe(1)
+})
