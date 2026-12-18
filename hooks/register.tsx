@@ -19,6 +19,7 @@ const MSG_ON = 'Working Owl is on. If a usage limit stops this session, it resum
 const MSG_OFF = 'Working Owl is off. A usage limit will pause this session until you return.'
 const BUFFER_MS = 2 * 60_000 // resume 2 minutes after the published reset
 const MINUTE = 60_000
+const COMMAND = 'working-owl'
 
 const RESUME_TEXT =
   'Your usage limit has reset. Continue the task from exactly where it stopped. ' +
@@ -105,7 +106,11 @@ function slide($: EngineInterface): void {
 }
 
 async function toggle($: EngineInterface): Promise<void> {
-  const turningOn = !(await read($, watch)).isOn
+  await setOn($, !(await read($, watch)).isOn)
+}
+
+// The one path that changes the switch, for both the button and the command.
+async function setOn($: EngineInterface, turningOn: boolean): Promise<void> {
   const id = await $.clock.now()
   // One write: the switch, the knob's start and the 10-second message together.
   await update($, watch, v => ({
@@ -127,7 +132,45 @@ async function toggle($: EngineInterface): Promise<void> {
   if ((await resetTime($, now)) !== null) await arm($)
 }
 
+// What the command prints: the switch's state, and the planned resume if there is one.
+async function statusText($: EngineInterface): Promise<string> {
+  const w = await read($, watch)
+  if (!w.isOn) return MSG_OFF
+  return w.resumeAt === null ? MSG_ON : `Working Owl is on. It will resume this session at ${hhmm(w.resumeAt)}.`
+}
+
+// /working-owl itself arrives as a prompt too. It must not count as the person taking over,
+// or asking for the status would cancel the pending resume.
+function isOwnCommand(e: { command?: unknown; text?: string }): boolean {
+  return e.command === COMMAND || /^\/(working-owl:)?working-owl(\s|$)/.test(e.text ?? '')
+}
+
 export const register: Register = on => {
+  // The same switch as a command, for places that don't draw the row.
+  on('session.start', async ($, e, next) => {
+    try {
+      await $.command.register({
+        name: COMMAND,
+        description: 'Resume this session after a usage limit resets: on, off, or no argument for the status',
+        argumentHint: '[on|off]',
+        immediate: true, // also runs while Claude is working
+      })
+    } catch {
+      // The name is taken: the switch above the prompt still works.
+    }
+    return next(e)
+  })
+
+  on('command.run', { command: 'working-owl' }, async ($, e) => {
+    const arg = (e.args ?? '').trim().toLowerCase()
+    if (arg !== '' && arg !== 'on' && arg !== 'off') {
+      return { text: 'Usage: /working-owl on, /working-owl off, or /working-owl for the status.' }
+    }
+    // Setting the state it already has changes nothing, so a pending resume is kept.
+    if (arg !== '' && (arg === 'on') !== (await read($, watch)).isOn) await setOn($, arg === 'on')
+    return { text: await statusText($) }
+  })
+
   // The only trigger: a turn that died on a rate-limit error.
   // A turn that ends normally (finished, or asking the person something) never reaches here.
   on('classic.StopFailure', async ($, e, next) => {
@@ -141,7 +184,7 @@ export const register: Register = on => {
   // The person typed something: they are back in control, so drop any pending resume.
   on('prompt.submit', async ($, e, next) => {
     const kind = e.origin?.kind
-    if ((kind === 'composer' || kind === 'bridge') && timer !== null) {
+    if ((kind === 'composer' || kind === 'bridge') && timer !== null && !isOwnCommand(e)) {
       await disarm($)
     }
     return next(e)

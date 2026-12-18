@@ -1,6 +1,6 @@
 {
   "name": "working-owl",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A toggle above the Claude Code prompt. When a usage limit stops your session mid-task, Working Owl resumes it once the limit resets.",
   "author": {
     "name": "Kanwar Kelide",

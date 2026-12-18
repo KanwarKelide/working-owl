@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-18
+
+### Added
+- `/working-owl on`, `/working-owl off` and `/working-owl` (status): the same switch as a command.
+  Checking the status does not cancel a pending resume.
+
+### Fixed
+- README: the switch does not show in the mobile app. It shows in the terminal, desktop app and VS Code.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
