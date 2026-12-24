@@ -95,6 +95,20 @@ Working Owl acts on one signal only: **a turn that ended on a rate-limit error**
 The resume prompt asks Claude to continue the task from where it stopped, re-read any state it
 needs, and not redo finished steps.
 
+## What it accesses
+
+Working Owl runs inside your Claude Code session. Everything it does is in `hooks/register.tsx`.
+
+| It does | Details |
+|---|---|
+| Reads your usage-limit data | The percentage used and reset times that Claude Code reports, to know when to resume |
+| Keeps one setting for the session | Whether the switch is on and the planned resume time, held in session state |
+| Sends one prompt | After a reset, it submits the resume prompt shown above, in your session, under your permission mode |
+| Adds one command | `/working-owl` |
+
+It makes no network requests, reads or writes no files, runs no programs and makes no model calls
+of its own. It collects no personal data and sends nothing anywhere. Its state ends with the session.
+
 ## Requirements
 
 - Claude Code with plugin hooks modules (function hooks). Built and tested on **2.1.351 and 2.1.352**.

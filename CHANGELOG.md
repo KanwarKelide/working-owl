@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-24
+
+### Added
+- README: "What it accesses", listing everything the plugin reads, keeps and sends.
+- `displayName` "Working Owl" in the plugin manifest.
+
 ## [1.1.0] - 2026-12-18
 
 ### Added
